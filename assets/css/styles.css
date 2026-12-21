@@ -37,7 +37,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-l
 .band li{flex:1;justify-content:center;gap:15px;font-weight:bold;font-size:clamp(15px,1.26vw,18px)}
 .band li+li{border-left:1px solid #ccdbee}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-#services,#contact{text-align:center}
+#services{text-align:center}
 #services h2{margin-bottom:40px}
 article{text-align:left;padding:30px;border:1px solid var(--line);border-radius:10px;scroll-margin:20px}
 article:target{border-color:var(--blue)}
@@ -51,13 +51,36 @@ article svg{margin-bottom:16px}
 #about>*{margin:0}
 #contact{background:var(--ink);color:white}
 #contact p{color:#dae8ff}
-#contact h2{max-width:740px;margin:0 auto 20px}
-address{font-style:normal}
-address:not(:empty){display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:24px}
+#contact h2{max-width:740px;margin:0 0 20px}
+address{font-style:normal;display:grid;gap:8px;overflow-wrap:anywhere}
+address a{color:var(--blue);width:fit-content;text-decoration:underline}
+#contact address{margin-top:28px;font-size:18px}
 #contact a{color:white}
+#contact .split{align-items:start;grid-template-columns:1fr 1.35fr}
+#inquiry{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;
+  background:white;color:var(--ink);border-radius:10px;padding:clamp(18px,2.6vw,36px);
+}
+#inquiry .wide{grid-column:1/-1}
+#inquiry label{font-size:15px;font-weight:bold}
+#inquiry small{font-weight:normal;color:#475a72;line-height:1.45}
+#inquiry :is(input:not([hidden]),select,textarea){
+  display:block;width:100%;margin-top:4px;padding:10px 12px;
+  background:white;border:1px solid #94a8bf;border-radius:6px;
+  font:16px/1.4 Arial,Helvetica,sans-serif;color:var(--ink);
+}
+#inquiry textarea{resize:vertical}
+#inquiry :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#inquiry button{cursor:pointer;min-height:48px}
+#inquiry button:disabled{cursor:wait;background:#475a72}
+#inquiry [role=status]:empty{position:absolute}
+#inquiry [role=status]{font-weight:bold}
+#inquiry .error{color:#a02323}
+@media(max-width:900px){#contact .split{grid-template-columns:100%;gap:32px}}
+@media(max-width:570px){#inquiry{grid-template-columns:minmax(0,1fr)}}
 footer{padding:50px 0;gap:36px;align-items:start;flex-wrap:wrap}
 footer p{max-width:320px;margin-bottom:16px}
-footer nav,footer address:not(:empty){display:grid;font-size:15px}
+footer nav{display:grid;font-size:15px}
 footer a:hover{text-decoration:underline}
 #year{color:inherit}
 @media(max-width:1100px){

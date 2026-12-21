@@ -1,23 +1,3 @@
-const contact = {
-  name: "",
-  email: "",
-  phone: "",
-  booking: ""
-};
-
-for (const address of document.querySelectorAll("address")) {
-  if (contact.name) address.append(contact.name);
-  function addLink(label, href) {
-    const link = document.createElement("a");
-    link.textContent = label;
-    link.href = href;
-    address.append(link);
-  }
-  if (contact.email) addLink(contact.email, "mailto:" + contact.email);
-  if (contact.phone) addLink(contact.phone, "tel:" + contact.phone.replace(/[^+0-9]/g, ""));
-  if (contact.booking.startsWith("https://")) addLink("Book a consultation", contact.booking);
-  address.hidden = !address.hasChildNodes();
-}
 document.querySelector("#year").textContent = new Date().getFullYear();
 
 const menu = document.querySelector("header button");
@@ -47,3 +27,47 @@ function markSection() {
 }
 window.addEventListener("hashchange", markSection);
 markSection();
+
+const inquiry = document.querySelector("#inquiry");
+const message = inquiry.elements.namedItem("message");
+const submit = inquiry.querySelector("button");
+const feedback = inquiry.querySelector("[role=status]");
+const submitLabel = submit.textContent;
+
+message.addEventListener("input", () => message.setCustomValidity(""));
+inquiry.addEventListener("input", () => feedback.textContent = "");
+inquiry.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (submit.disabled) return;
+  if (!message.value.trim()) {
+    message.setCustomValidity("Please enter a message.");
+    message.reportValidity();
+    return;
+  }
+
+  const data = new FormData(inquiry);
+  feedback.textContent = "";
+  feedback.classList.remove("error");
+  submit.disabled = true;
+  submit.textContent = "Sending…";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+  try {
+    const response = await fetch(inquiry.action, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: data,
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error("Submission failed");
+    inquiry.reset();
+    feedback.textContent = "Thank you for reaching out. A member of the ZLC Technology team will be in touch shortly.";
+  } catch {
+    feedback.classList.add("error");
+    feedback.textContent = "We couldn’t confirm your request. Please try again or contact John by phone or email.";
+  } finally {
+    clearTimeout(timeout);
+    submit.disabled = false;
+    submit.textContent = submitLabel;
+  }
+});
