@@ -64,7 +64,7 @@ inquiry.addEventListener("submit", async event => {
     feedback.textContent = "Thank you for reaching out. A member of the ZLC Technology team will be in touch shortly.";
   } catch {
     feedback.classList.add("error");
-    feedback.textContent = "We couldn’t confirm your request. Please try again or contact John by phone or email.";
+    feedback.textContent = "We couldn’t confirm your request. Please try again or contact us by phone or email.";
   } finally {
     clearTimeout(timeout);
     submit.disabled = false;
